@@ -1,17 +1,15 @@
 #!/usr/bin/env node
 // ============================================
 // MAppObjectSI — Автоустановка из GIT
-// Запуск:  node auto-setup.js <ссылка-на-репозиторий>
+// Скопируйте этот файл и запустите:
+//   node auto-setup.cjs <ссылка-на-репозиторий>
 // ============================================
 
-import { execSync, spawn } from 'child_process';
-import { existsSync, readFileSync, writeFileSync, readdirSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
-import readline from 'readline';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const { execSync, spawn } = require('child_process');
 const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const { existsSync, readFileSync, writeFileSync, readdirSync } = require('fs');
+const { join } = require('path');
+const readline = require('readline');
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
@@ -21,6 +19,7 @@ function run(cmd, cwd) {
   execSync(cmd, { stdio: 'inherit', encoding: 'utf8', cwd });
 }
 
+/** Ищет папку сервера (package.json со скриптом start) */
 function findServerDir(root) {
   for (const dir of [root, join(root, 'server')]) {
     try {
