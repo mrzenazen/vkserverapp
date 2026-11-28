@@ -1,0 +1,26 @@
+{
+  "name": "mappobjectsi-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Локальный сокет-сервер MAppObjectSI: хранение аккаунтов, сбор дохода, скуп работников, локальный бот",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "setup": "cp .env.example .env && echo 'Отредактируйте server/.env и запустите npm start'",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "keywords": [
+    "vk-mini-app",
+    "websocket",
+    "stalzone",
+    "slaves2giga"
+  ]
+}
